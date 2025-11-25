@@ -1,0 +1,26 @@
+<h1>{{title}}</h1>
+<input type="text" placeholder="search by name" [(ngModel)]="namefilter">
+<table  class="table">
+    <tr>
+        <td>name</td>
+        <td>price</td>
+        <td>quantity</td>
+        <td>nblike</td>
+        <td>like</td>
+    </tr>
+    <tr *ngFor="let p of product">
+        <ng-container *ngIf="p.name==namefilter || namefilter==''">
+        <td>{{p.name}}</td>
+        <td>{{p.price}}</td>
+        <td>{{p.quantity}}</td>
+        <td>{{p.nblike}}</td>
+        <td><button class="btn btn-info" (click)="nbrlike(p)">like</button></td>
+        <td><button (click)="nbr_like(p)">like-</button></td>
+       <td><button [disabled]="p.quantity==0" (click)="quant(p)">buy</button></td>
+</ng-container>
+    </tr>
+    
+</table>
+<button (click)="save()">save</button>
+<input type="text" placeholder="choisir color" [(ngModel)]="color">
+<p [style.background-color]="color">proprety binding</p>
