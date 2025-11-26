@@ -1,12 +1,13 @@
 import { Component } from '@angular/core';
 import { Suggestion } from '../../models/suggestion';
 
+
 @Component({
-  selector: 'app-list-suggestion',
+  selector: 'app-list-suggestio',
   templateUrl: './list-suggestion.component.html',
-  styleUrl: './list-suggestion.component.css'
+  styleUrls: ['./list-suggestion.component.css']
 })
-export class ListSuggestionComponent {
+export class ListSuggestioComponent {
 
   suggestions: Suggestion[] = [ 
   { 
@@ -15,7 +16,8 @@ export class ListSuggestionComponent {
     description: 'Suggestion pour organiser une journée de team building pour renforcer les liens entre les membres de l\'équipe.', 
     category: 'Événements', 
     date: new Date('2025-01-20'), 
-    status: 'acceptee' 
+    status: 'acceptee' ,
+    likes: 0
   }, 
   { 
     id: 2, 
@@ -23,7 +25,8 @@ export class ListSuggestionComponent {
     description: 'Proposition pour améliorer la gestion des réservations en ligne avec un système de confirmation automatique.', 
     category: 'Technologie', 
     date: new Date('2025-01-15'), 
-    status: 'refusee' 
+    status: 'refusee' ,
+    likes: 0
   }, 
   { 
     id: 3, 
@@ -31,7 +34,8 @@ export class ListSuggestionComponent {
     description: 'Mise en place d\'un programme de récompenses pour motiver les employés et reconnaître leurs efforts.', 
     category: 'Ressources Humaines', 
     date: new Date('2025-01-25'), 
-    status: 'refusee' 
+    status: 'refusee' ,
+    likes: 0
   }, 
   { 
     id: 4, 
@@ -39,7 +43,7 @@ export class ListSuggestionComponent {
     description: 'Refonte complète de l\'interface utilisateur pour une meilleure expérience utilisateur.', 
     category: 'Technologie', 
     date: new Date('2025-01-30'), 
-    status: 'en_attente' 
+    status: 'en_attente' ,likes: 0
   }, 
   { 
     id: 5, 
@@ -47,6 +51,27 @@ export class ListSuggestionComponent {
     description: 'Organisation d\'une formation sur les bonnes pratiques de sécurité informatique pour tous les employés.', 
     category: 'Formation', 
     date: new Date('2025-02-05'), 
-    status: 'acceptee' 
+    status: 'acceptee' ,
+    likes:0
   }]; 
+
+
+   likeSuggestion(s: Suggestion): void {
+    s.likes++;
+  }
+
+  favorites: Suggestion[] = [];
+  
+addToFavorites(s: Suggestion) {
+  if (!this.favorites.includes(s)) {
+    this.favorites.push(s);
+  }
+}
+
+isFavorite(s: Suggestion) {
+  return this.favorites.includes(s);
+}
+
+search: string = '';
+
 }
